@@ -89,8 +89,10 @@ summarize.
 
 ## What to return
 
-Chapters come first. When the user asked a direct question, answer it in
-one sentence before the chapters.
+Chapters come first. When the user asked a specific question about the
+content (for example "does she mention the launch date?"), answer it in one
+sentence before the chapters; a request for the main points is not such a
+question.
 
 1. The chapter list: `[mm:ss] Chapter title`. Link the time to the
    chapter's `url` only when it is non-null; x.com and TikTok sources have no
