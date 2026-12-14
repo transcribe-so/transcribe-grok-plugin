@@ -74,6 +74,15 @@ otherwise point to https://transcribe.so/transcriptions.
      (`format: "md"`, timestamps on) near that time. If the hit lies past
      the inline `content` (`truncated: true`), give the hit line alone.
 
+## Errors
+
+- Link refusals (`unsupported_url`, `link_refused`, `login_required`,
+  `youtube_members_only`): relay the message and ask for a public link.
+- A length refusal (`duration_minutes`, `cap_minutes`) or another refusal
+  with `retry: false`: relay `error.message`. When it also says
+  `saved: true`, the job was kept: once the user finishes it, call
+  `waitForTranscription` with its `transcription_id`; never transcribe again.
+
 ## Check the result
 
 - Quote only words that a tool returned. Never paraphrase inside quote marks.

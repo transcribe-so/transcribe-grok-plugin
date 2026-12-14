@@ -51,9 +51,9 @@ translate.
 2. Call `getQuote` with the source. Pass `language` when the user named the
    spoken language; `getQuote` refuses a language we do not support before
    anything is charged. If `detected_language` is present and equals the
-   target language, tell the user before transcribing that the speech is
-   already in that language, and offer the transcript (or same-language
-   subtitles) instead.
+   target language, tell the user before transcribing that the speech looks
+   to be in that language already, and offer the transcript (or
+   same-language subtitles) instead; go ahead if the user says otherwise.
 3. Before any charge, call `getTranslationQuota` with the quoted
    `transcription_id`. If `entitled` is false, `paused` is true, or
    `this_transcript_minutes` does not fit the day or month minutes left,
@@ -84,7 +84,7 @@ translate.
 9. Subtitles: `getSubtitles` with `translation_languages: ["<code>"]` gives
    BILINGUAL cues (the original line, then the translation). Say so when you
    hand over the file. It is refused with `mode: "word"`,
-   `format: "vtt-karaoke"` and `source: "materialized"`.
+   `format: "vtt-karaoke"` or `source: "materialized"`.
 
 ## Errors
 
@@ -100,6 +100,10 @@ translate.
   `translation_unavailable`: relay the `retry_after`.
 - Link refusals (`unsupported_url`, `link_refused`, `login_required`,
   `youtube_members_only`): relay the message and ask for a public link.
+- A length refusal (`duration_minutes`, `cap_minutes`) or another refusal
+  with `retry: false`: relay `error.message`. When it also says
+  `saved: true`, the job was kept: once the user finishes it, call
+  `waitForTranscription` with its `transcription_id`; never transcribe again.
 
 ## Check the result
 

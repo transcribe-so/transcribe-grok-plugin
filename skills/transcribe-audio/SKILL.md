@@ -14,9 +14,10 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
 ## When to use
 
 The user wants a recording transcribed: "transcribe this video", "full
-transcript", "word for word", "who is speaking", show notes or chapters of a
-recording that is not in their Transcribe so library yet. Reading a recording
-that is already transcribed is the `get-transcript` skill.
+transcript", "word for word", "who is speaking", for a recording that is not
+in their Transcribe so library yet. Summaries and chapters are the
+`summarize-video` skill; reading a recording that is already transcribed is
+the `get-transcript` skill.
 
 ## Sources
 
@@ -25,9 +26,10 @@ that is already transcribed is the `get-transcript` skill.
   SoundCloud, Vimeo, Twitch, Loom and similar, plus public TikTok, X and
   Facebook video posts)
 - `external_url`: a direct http(s) link to an audio or video file
-- `upload`: a local file (shell agents only): call `createUpload` for a presigned PUT URL
-  (15 minute TTL), PUT the bytes, then pass the returned `upload_id` together
-  with `duration_seconds`
+- `upload`: a local file (shell agents only): call `createUpload` for a
+  presigned PUT URL (15 minute TTL), PUT the bytes, then pass the returned
+  `upload_id` together with `duration_seconds`. Without a shell, point the
+  user to https://transcribe.so/transcriptions to add the file there.
 
 ## X links
 
