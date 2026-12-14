@@ -93,11 +93,14 @@ If no transcribe.so tools (`getQuote`, `transcribe`) are available in this
 conversation, the server is not connected yet. Do not guess or invent results. Tell the user how to connect,
 then continue once they have:
 
-- Claude apps and Cowork: open Customize, then Connectors
-  (claude.ai/customize/connectors), choose transcribe.so (it may be listed as
-  transcribe-so), click Connect and sign in.
-- Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
-  browser window that opens.
+- Grok Build terminal UI: run `/mcps`, select transcribe-so and press `i`,
+  then sign in in the browser window that opens.
+- Grok Build Agents Window: open Customize, find the transcribe-so server and
+  follow its sign-in prompt.
+- Grok Bot: open Connect apps, choose Transcribe so, then Authenticate (or
+  Connect on the in-chat card) and sign in.
+- Grok on grok.com: open grok.com/connectors, choose the Transcribe so
+  connector and sign in.
 - Any other app: open its connector or MCP server settings, choose
   transcribe.so, and sign in.
 

@@ -1,0 +1,25 @@
+{
+  "name": "transcribe-so",
+  "displayName": "Transcribe so",
+  "version": "1.9.3",
+  "description": "Transcribe so finds who said what and exactly when in a video, podcast or recording, with speaker labels, timestamps, chapters and subtitles.",
+  "author": {
+    "name": "transcribe.so",
+    "email": "support@transcribe.so"
+  },
+  "homepage": "https://transcribe.so/agent",
+  "repository": "https://github.com/transcribe-so/transcribe-grok-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "transcribe.so",
+    "transcribe so",
+    "transcription",
+    "speaker labels",
+    "subtitles",
+    "podcast",
+    "youtube",
+    "mcp"
+  ],
+  "mcpServers": "mcp.json"
+}
