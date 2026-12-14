@@ -1,8 +1,8 @@
 {
   "name": "transcribe-so",
   "displayName": "Transcribe so",
-  "version": "1.9.3",
-  "description": "Transcribe so finds who said what and exactly when in a video, podcast or recording, with speaker labels, timestamps, chapters and subtitles.",
+  "version": "1.10.0",
+  "description": "Transcribe so finds who said what and exactly when in an X video post, YouTube video, podcast or recording: transcripts with speaker labels and timestamps, summaries and chapters, translations and subtitles.",
   "author": {
     "name": "transcribe.so",
     "email": "support@transcribe.so"
@@ -14,12 +14,13 @@
   "keywords": [
     "transcribe.so",
     "transcribe so",
-    "transcription",
+    "x video transcript",
+    "translate x video",
+    "who said what",
+    "youtube transcript",
+    "podcast transcript",
     "speaker labels",
-    "subtitles",
-    "podcast",
-    "youtube",
-    "mcp"
+    "subtitles"
   ],
   "mcpServers": "mcp.json"
 }
