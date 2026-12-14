@@ -27,13 +27,13 @@ The plugin is published by SUNMOON.CO PTE. LTD., the company behind Transcribe s
    git clone https://github.com/transcribe-so/transcribe-grok-plugin ~/.cursor/plugins/local/transcribe-so
    ```
 
-   then run **Developer: Reload Window** and open **Customize** to check that it loaded.
+   then run **Developer: Reload Window** and open **Customize** to check that it loaded. Once you install it from the marketplace, delete that folder so the plugin does not load twice.
 2. Follow the sign-in prompt for the **transcribe-so** server and approve the access.
 
 ### Grok Bot
 
-1. Open **Plugins**, search for **Transcribe so** and click **Add**. Until the marketplace listing is live, ask your bot to add the custom MCP server `https://transcribe.so/mcp` and click **Add it**.
-2. Click **Authenticate** (or **Authorize** on the card in the chat), sign in to Transcribe so and approve the access.
+1. Open **Connect apps** from the sidebar, search for **Transcribe so** and add it. Until the marketplace listing is live, choose **Add a custom connector** at the bottom of **Connect apps**, enter the name `Transcribe so`, pick **Remote HTTPS**, enter the **Server URL** `https://transcribe.so/mcp` (leave **Client ID** empty) and choose **Add plugin**. You can also ask your Bot to add the MCP server `https://transcribe.so/mcp`.
+2. Choose **Authenticate** on the app, or **Connect** on the card in the chat, then sign in to Transcribe so and approve the access. The app then shows under **Installed**.
 
 ### Grok on grok.com
 
@@ -65,8 +65,9 @@ After sign-in, ask for a free quote first, for example "How much would it cost t
 
 ## Network endpoints and permissions
 
-- The plugin declares one remote MCP server, `https://transcribe.so/mcp` (streamable HTTP, OAuth). `mcp.json` declares it for Grok Build and Grok Bot, and `.mcp.json` declares the same server for older terminal UI versions. It runs no local process.
-- It has no hooks and no commands, and it reads no local files, environment variables or tokens.
+- The plugin declares one remote MCP server, `https://transcribe.so/mcp` (streamable HTTP, OAuth). The terminal UI reads it from `.grok-plugin/plugin.json` and `.mcp.json`; the Agents Window and Grok Bot read it from `.cursor-plugin/plugin.json` and `mcp.json`. Both files name the same server. It runs no local process.
+- It has no hooks and no commands, and it reads no environment variables or tokens.
+- Local files: only when you ask Grok to transcribe a file on your computer, the `transcribe-audio` skill calls `createUpload` and sends that one file by HTTP PUT to the presigned upload URL it returns, on Transcribe so's storage (Cloudflare R2). Nothing else on your computer is read or sent.
 - The only credential is the OAuth sign-in to your own Transcribe so account.
 
 ## Disconnect
