@@ -1,13 +1,23 @@
 ---
 name: get-transcript
-description: "Retrieve a finished transcription from transcribe.so: chapters, sections, cited Q&A, speaker-labelled timestamped segments, word-level timings, subtitle files (SRT/VTT/karaoke), paste-ready timestamps, hosted captioned MP4 clips, and live cited Q&A over one transcription or the whole library. Use when the user asks for a transcript, subtitles, show notes, quotes, clips, or answers grounded in their recordings."
+description: "Read a recording already transcribed by Transcribe so: transcript, chapters, timestamped quotes, subtitles and clips. Also speaker-labelled segments, word timings, paste-ready timestamps and X threads, and cited Q&A over one recording or the whole library. Use when the recording is already in the user's Transcribe so library and they want its transcript, subtitles, show notes, quotes, a clip or answers grounded in it."
+argument-hint: "<transcription id or the recording's link>"
+metadata:
+  short-description: "Read transcripts, subtitles, timestamps and clips"
 ---
 
 # Get a transcript and derived artifacts
 
 All tools below live on the bundled `transcribe-so` MCP server. They work for
-jobs submitted from this plugin, the REST API, or the transcribe.so web app:
+jobs submitted from this plugin, the REST API, or the Transcribe so web app:
 same library everywhere.
+
+## When to use
+
+The recording is already transcribed (find it with `listTranscriptions` by
+comparing the source URL, or with `search` by title) and the user wants
+something from it. A recording that is not transcribed yet starts with the
+`transcribe-audio` skill.
 
 ## Reading results
 
@@ -15,13 +25,17 @@ same library everywhere.
   `chapters,sections,qna`; add `segments` (speaker-labelled
   `{start_seconds, end_seconds, speaker, text}`), `acts`, `posting_chapters`,
   or `all`. There is no single full-text field: join segments (or sections).
-- `waitForTranscription`: long-poll a running job (~90 s per call;
-  `_timed_out: true` = call again).
+- `waitForTranscription`: long-poll a running job (about 45 s per call;
+  `_timed_out: true` = call again). After about 5 calls, give the dashboard
+  link https://transcribe.so/transcriptions/<id> and say an email arrives
+  when it is done.
 - `search`: keyword search over titles and transcript text across the
   user's library; `fetch`: one transcription as plain text.
 - `searchSegments`: "who said X, and when": each hit is the SEGMENT, with its
-  own speaker label, `start_ms`/`end_ms` and a deep-link `url`. Speaker labels
-  are recording-local and `null` means unknown; never attribute a `null` line.
+  own speaker label, `start_ms`/`end_ms` and a deep-link `url` (null for
+  x.com and TikTok sources). Speaker labels are recording-local and `null`
+  means unknown; never attribute a `null` line, and never attach a real
+  person's name to a label unless `speaker_name` is set.
 - `getTranscript`: the transcript as one text body (`txt` or `md`), built
   from every segment; the source is never capped. The inline `content` is cut
   at this tool's response budget: when `truncated` is true it is a prefix and
@@ -32,7 +46,11 @@ same library everywhere.
   linkedin, plain; variants: standard, highlights, clips, quoted_sections,
   show_notes, original). `cta` is opt-in and off by default. `not_ready` with
   `reason: "artifact_missing"` is fixed by ONE `regeneratePostingChapters`
-  call.
+  call. For an X thread of the main points use `format: "x"`:
+  `variant: "quoted_sections"` returns `thread[]`, one post per item;
+  `variant: "highlights"` returns the posts in `text`, separated by `---`.
+  Use `thread[]` when present, else `text`. Never assemble timestamp text
+  yourself.
 - `getTranscriptionWords`: paginated word-level timings in ms (limit up to
   2000/page; check `available`; `no_word_timestamps` means sentence-level
   only). For karaoke captions and overlays, not for reading.
@@ -45,7 +63,7 @@ same library everywhere.
 - `getClipQuote`: preview before rendering. Pass `transcription_id`,
   `start_seconds` and `end_seconds`; it renders nothing and writes nothing,
   and returns `charge_usd` (what `renderClip` would use from the user's
-  existing transcribe.so account for that range) plus the normalized range and
+  existing Transcribe so account for that range) plus the normalized range and
   `clip_seconds`. It runs the same range checks as `renderClip`, so it doubles
   as a dry run. It takes the same options as `renderClip`, and the figure
   does not depend on the output or style. It does not check what the account
@@ -102,16 +120,36 @@ same library everywhere.
 
 - `askTranscription` (one transcription) and `askLibrary` (whole library or
   up to 50 ids) return a markdown `answer` with `[N]` markers plus
-  `citations[]` carrying deep-link `url` + `start_seconds`; render those.
+  `citations[]` carrying deep-link `url` + `start_seconds`; render those
+  (link a time only when its `url` or `segment_url` is non-null).
   Each call takes ~10 s and consumes the account's daily Q&A allowance;
   `no_answer: true` consumes nothing. Cached pairs from
   `getTranscriptionResult include=["qna"]` do not consume the allowance; read
   those first.
 
+## What to return
+
+- The answer first, in 1-3 sentences.
+- Quotes as "exact words" (Speaker 2, 12:34). Link the time to `url` or
+  `segment_url` only when it is non-null; x.com and TikTok sources have no
+  deep links, so write a plain `[mm:ss]`.
+- A long transcript (`truncated: true`): give the start and the
+  `download_url`, not a cut-off text presented as complete.
+- End with the dashboard link https://transcribe.so/transcriptions/<id>.
+- If the user wants to post on X, give paste-ready text; never post for them.
+
+## What needs the user's OK
+
+- `renderClip` when `getClipQuote`'s `charge_usd` is above 0 and above any
+  limit the user gave; `output: "video"` from a link only after the user
+  confirms they own the video or may reuse it.
+- Each `askTranscription` / `askLibrary` call uses the daily Q&A allowance:
+  read cached `qna` first.
+
 ## Connecting
 
-If no transcribe.so tools are available in this conversation, the
-transcribe.so MCP server is not connected yet: follow the Connecting section of the
+If no Transcribe so tools are available in this conversation, the
+Transcribe so MCP server is not connected yet: follow the Connecting section of the
 `transcribe-audio` skill, and never answer from memory in the meantime.
 
 ## Related
