@@ -32,7 +32,7 @@ The plugin is published by SUNMOON.CO PTE. LTD., the company behind Transcribe s
 
 ### Grok Bot
 
-1. Open **Connect apps** from the sidebar, search for **Transcribe so** and add it. Until the marketplace listing is live, choose **Add a custom connector** at the bottom of **Connect apps**, enter the name `Transcribe so`, pick **Remote HTTPS**, enter the **Server URL** `https://transcribe.so/mcp` (leave **Client ID** empty) and choose **Add plugin**. You can also ask your Bot to add the MCP server `https://transcribe.so/mcp`.
+1. Open **Connect apps** from the sidebar, search for **Transcribe so** and add it. Until the marketplace listing is live, in the desktop app choose **Add a custom connector** at the bottom of **Connect apps**, enter the name `Transcribe so`, pick **Remote HTTPS**, enter the **Server URL** `https://transcribe.so/mcp` (leave **Client ID** empty) and choose **Add plugin**. You can also ask your Bot to add the MCP server `https://transcribe.so/mcp`.
 2. Choose **Authenticate** on the app, or **Connect** on the card in the chat, then sign in to Transcribe so and approve the access. The app then shows under **Installed**.
 
 ### Grok on grok.com
