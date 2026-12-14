@@ -56,7 +56,7 @@ Tagging Grok Bot under a post with a video does not start a task ([Grok docs](ht
 | Skill | What it does |
 |---|---|
 | `translate-video` | Translates what is said in a video or podcast, line by line with timestamps, or as bilingual subtitles (the original line plus the translation) |
-| `summarize-video` | Key takeaways with timestamps, chapters, show notes, and an X thread or YouTube chapters ready to paste |
+| `summarize-video` | Chapters with timestamps, key takeaways, show notes, and an X thread or YouTube chapters ready to paste |
 | `who-said-what` | Answers "what did they say" from the recording, and checks whether a quote was really said, with the speaker and the time |
 | `transcribe-audio` | Transcribes an X video post, YouTube video, podcast, platform page, direct media link or local file, with a quote first |
 | `get-transcript` | Reads a recording already transcribed: the full transcript, chapters, quotes with timestamps, subtitles, clips and cited answers |
@@ -83,7 +83,7 @@ The skill transcribes the speech, translates it, and answers with a one-line gis
 - "このポッドキャストを要約して、チャプターも付けて: https://www.youtube.com/watch?v=..."
 - "Make an X thread of the main points."
 
-The answer leads with 3-5 takeaways, each with its time, then the chapter list. An X thread or YouTube description chapters come ready to paste.
+The answer leads with the chapter list, then 3-5 takeaways, each with its time. An X thread or YouTube description chapters come ready to paste.
 
 **Who said what** (`who-said-what`)
 

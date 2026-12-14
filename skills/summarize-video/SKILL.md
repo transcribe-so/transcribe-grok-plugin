@@ -1,9 +1,9 @@
 ---
 name: summarize-video
-description: "Summarize an X video post, YouTube video or podcast: key takeaways with timestamps, chapters and show notes. Use for 'summarize this video', 'what are the main points', 'give me the chapters and timestamps', show notes, an X thread of the main points, and long interviews or podcasts. Also for 'resume este video' and '動画を要約して'."
+description: "Summarize an X video post, YouTube video or podcast: chapters with timestamps, key takeaways and show notes. Use for 'summarize this video', 'what are the main points', 'give me the chapters and timestamps', show notes, an X thread of the main points, and long interviews or podcasts. Also for 'resume este video' and '動画を要約して'."
 argument-hint: "<video or podcast link>"
 metadata:
-  short-description: "Key takeaways and chapters of a video or podcast"
+  short-description: "Chapters and key takeaways of a video or podcast"
 ---
 
 # Summarize a video or podcast
@@ -89,16 +89,17 @@ summarize.
 
 ## What to return
 
-1. The answer first: one or two sentences on what the recording is about.
-2. Takeaways: 3-5 bullets, each with its time. Link the time to the
+Chapters come first. When the user asked a direct question, answer it in
+one sentence before the chapters.
+
+1. The chapter list: `[mm:ss] Chapter title`. Link the time to the
    chapter's `url` only when it is non-null; x.com and TikTok sources have no
-   deep links, so write a plain `[mm:ss]`.
-3. The chapter list: `[mm:ss] Chapter title`, times linked by the same
-   rule. Leave out sections with `is_ad: true` (sponsor reads) unless the
-   user asks about ads.
-4. Offer: an X thread of the main points, YouTube chapters, the full
+   deep links, so write a plain `[mm:ss]`. Leave out sections with
+   `is_ad: true` (sponsor reads) unless the user asks about ads.
+2. Takeaways: 3-5 bullets, each with its time, linked by the same rule.
+3. Offer: an X thread of the main points, YouTube chapters, the full
    transcript, or a translation (the `translate-video` skill).
-5. End with https://transcribe.so/transcriptions/<id>.
+4. End with https://transcribe.so/transcriptions/<id>.
 
 If the user wants to post on X, give `thread[]` (or `text`) as paste-ready
 text; never post for them.
